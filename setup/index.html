@@ -34,7 +34,7 @@
 .ra-btn{box-sizing:content-box;font:500 14px var(--ra-sans);color:var(--ra-ink);background:#16213f;border:1px solid #4a5f92;border-radius:6px;padding:6px 14px;min-width:72px;cursor:pointer}
 .ra-btn:hover{background:#1d2b52}
 .ra-btn:focus-visible,.ra-segs button:focus-visible{outline:2px solid var(--ra-amber);outline-offset:2px}
-.ra-segs{flex:1;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;margin:0;padding:0;list-style:none}
+.ra-segs{flex:1;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
 .ra-segs button{box-sizing:content-box;display:block;width:100%;height:24px;padding:10px 0;margin:0;border:0;background:transparent;cursor:pointer}
 .ra-segs span{display:block;height:4px;border-radius:2px;background:var(--ra-line);overflow:hidden}
 .ra-segs i{display:block;height:100%;width:0;background:var(--ra-amber)}
@@ -43,7 +43,7 @@
 <figure class="retina-anim" id="retina-anim">
 <div class="ra-view">
 <div class="ra-stage" id="ra-stage">
-<svg id="ra-svg" viewBox="100 830 1000 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animation of how a RETINA radar node is set up. The kit is a Raspberry Pi 5, an SDRplay RSPduo, a USB cable, a microSD card and a power supply. The card goes into the Pi and the USB cable links the Pi to the SDR. The node sits indoors. A splitter on the coax of the house's existing outdoor TV antenna feeds SDR port 2, and a small indoor antenna feeds port 1. The owner powers the node on, joins its node-setup Wi-Fi from a phone, opens owl.local, accepts the terms, lets it update, picks a TV tower and runs Auto-Calibrate. On the radar output, plane transponder positions agree with the radar returns, which confirms the node works. The node then uploads detections continually to the RETINA network.">
+<svg id="ra-svg" viewBox="100 830 1000 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animation of how a RETINA radar node is set up. The kit is a Raspberry Pi 5, an SDRplay RSPduo, a USB cable, a microSD card and a power supply. The card goes into the Pi and the USB cable links the Pi to the SDR. The node sits indoors with power and internet. A splitter on the coax of the house's existing outdoor TV antenna feeds SDR port 2, and a small indoor antenna feeds port 1. The owner powers the node on, connects it to the internet by Ethernet or, from a phone, through its node-setup Wi-Fi, opens owl.local and clicks through a setup wizard: accept the terms, let it update, enter the location. The node then picks a TV tower and calibrates its gain automatically. On the radar output, plane transponder positions agree with the radar returns, which confirms the node works. The node then uploads detections continually to the RETINA network. A last screen shows four other setups: an outdoor reference antenna; the SDR and Pi outdoors in an enclosure with external power and Wi-Fi; the same enclosure with power over Ethernet; and a multi-way splitter feeding several nodes from one set of antennas so several towers are used at once.">
   <defs>
     <linearGradient id="ra-sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#0f1b3a"/><stop offset="1" stop-color="#2d4a80"/>
@@ -54,7 +54,7 @@
   </defs>
 
   <!-- backdrop for every scene below the house -->
-  <rect x="-300" y="740" width="1800" height="3600" fill="#0e162b"/>
+  <rect x="-300" y="740" width="1800" height="4400" fill="#0e162b"/>
 
   <!-- ============ scene A: the house (y 0 to 720) ============ -->
   <rect x="0" y="0" width="1200" height="480" fill="url(#ra-sky)"/>
@@ -96,15 +96,6 @@
   <line x1="790" y1="365" x2="790" y2="415" stroke="#6f86bd" stroke-width="5" opacity=".5"/>
   <line x1="0" y1="480" x2="1200" y2="480" stroke="#2b3b61" stroke-width="2"/>
 
-  <!-- alternative: a second outdoor antenna as the reference -->
-  <g id="ra-alt" opacity="0">
-    <g fill="none" stroke="#ffb84d" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5">
-      <line x1="880" y1="250" x2="880" y2="198"/><line x1="862" y1="198" x2="898" y2="198"/>
-      <line x1="866" y1="192" x2="866" y2="204"/><line x1="878" y1="191" x2="878" y2="205"/><line x1="892" y1="189" x2="892" y2="207"/>
-    </g>
-    <text class="ra-lbl ra-amber" x="872" y="178" text-anchor="middle">or a second outdoor antenna</text>
-  </g>
-
   <!-- rooftop TV antenna, pointed at the tower -->
   <g class="ra-struct">
     <line x1="1065" y1="156" x2="1065" y2="248" stroke-width="4"/>
@@ -145,7 +136,7 @@
       <path d="M834.4,316.4 A15,15 0 0 1 855.6,316.4"/>
       <path d="M830.2,312.2 A21,21 0 0 1 859.8,312.2"/>
     </g>
-    <text class="ra-sm" x="880" y="343" style="fill:#e9eef8">Wi-Fi</text>
+    <text class="ra-sm" x="880" y="343" style="fill:#e9eef8">router</text>
     <path d="M1014,440 V456 Q1014,462 1008,462 H930" fill="none" stroke="#7384ad" stroke-width="2" stroke-linecap="round"/>
     <rect x="916" y="454" width="14" height="16" rx="2" fill="#0b1122" stroke="#93a4c6" stroke-width="2"/>
     <text class="ra-sm" x="908" y="467" text-anchor="end" style="fill:#e9eef8">power</text>
@@ -310,7 +301,17 @@
         <text id="ra-ph-b-done" class="ra-ui ra-echo" x="180" y="2800" text-anchor="middle" style="font-size:15px" opacity="0">connected</text>
       </g>
     </g>
-    <!-- the node, broadcasting its setup network -->
+    <!-- option one: an Ethernet cable to the router -->
+    <g id="ra-s-eth" opacity="0">
+      <g class="ra-struct"><line x1="388" y1="2600" x2="384" y2="2588"/><line x1="430" y1="2600" x2="434" y2="2588"/></g>
+      <rect class="ra-box" x="372" y="2600" width="74" height="22" rx="5"/>
+      <circle cx="385" cy="2611" r="2.2" fill="#3fae7a"/><circle cx="394" cy="2611" r="2.2" fill="#3fae7a"/>
+      <text class="ra-lbl" x="409" y="2577" text-anchor="middle">router</text>
+      <path id="ra-s-ethc" d="M409,2622 V2730" fill="none" stroke="#e9eef8" stroke-width="3" stroke-linecap="round"/>
+      <text class="ra-lbl" x="423" y="2682">Ethernet</text>
+    </g>
+    <text id="ra-s-wlbl" class="ra-lbl" x="331" y="2816" text-anchor="middle" opacity="0">or Wi-Fi</text>
+    <!-- the node; option two: it broadcasts its setup network -->
     <g id="ra-s-node">
       <g id="ra-s-arcs" fill="none" stroke="#e9eef8" stroke-width="2.6" stroke-linecap="round">
         <path d="M340.7,2749.7 A16,16 0 0 0 340.7,2772.3"/>
@@ -321,7 +322,7 @@
       <rect class="ra-box" x="360" y="2730" width="98" height="62" rx="10"/>
       <g stroke="#93a4c6" stroke-width="2" stroke-linecap="round"><line x1="400" y1="2748" x2="430" y2="2748"/><line x1="400" y1="2758" x2="430" y2="2758"/><line x1="400" y1="2768" x2="430" y2="2768"/></g>
       <circle id="ra-s-led" cx="378" cy="2776" r="5" fill="#4a5f92"/>
-      <text class="ra-lbl" x="409" y="2716" text-anchor="middle">node</text>
+      <text class="ra-lbl" x="409" y="2816" text-anchor="middle">node</text>
     </g>
     <!-- laptop -->
     <g id="ra-s-laptop">
@@ -333,7 +334,7 @@
         <rect x="530" y="2581" width="240" height="20" rx="10" fill="#0b1122"/>
         <text class="ra-ui" x="546" y="2596" style="font-size:14px">owl.local</text>
 
-        <!-- setup: terms and updates -->
+        <!-- wizard page 1: terms and updates -->
         <g id="ra-sc-setup">
           <text class="ra-ui" x="540" y="2654" style="font-size:20px">Node setup</text>
           <rect x="540" y="2688" width="22" height="22" rx="4" fill="#0b1122" stroke="#93a4c6" stroke-width="2"/>
@@ -343,38 +344,48 @@
           <rect x="760" y="2756" width="300" height="16" rx="8" fill="#16213f"/><rect id="ra-su-b1" x="760" y="2756" width="0" height="16" rx="8" fill="#63e6d2"/>
           <text class="ra-ui" x="540" y="2830" style="font-size:18px">RETINA package</text>
           <rect x="760" y="2816" width="300" height="16" rx="8" fill="#16213f"/><rect id="ra-su-b2" x="760" y="2816" width="0" height="16" rx="8" fill="#63e6d2"/>
-          <text class="ra-uis" x="540" y="2886" style="font-size:14px">each download can take up to an hour</text>
+          <text class="ra-uis" x="540" y="2888" style="font-size:14px">each download can take up to an hour</text>
         </g>
 
-        <!-- tower selection -->
-        <g id="ra-sc-tower" opacity="0">
-          <g id="ra-tw-f1"><text class="ra-uis" x="540" y="2640">LATITUDE</text><rect x="540" y="2648" width="200" height="30" rx="5" fill="#0b1122" stroke="#2b3b61" stroke-width="2"/><text class="ra-ui" x="552" y="2669">40.0000</text></g>
-          <g id="ra-tw-f2"><text class="ra-uis" x="540" y="2706">LONGITUDE</text><rect x="540" y="2714" width="200" height="30" rx="5" fill="#0b1122" stroke="#2b3b61" stroke-width="2"/><text class="ra-ui" x="552" y="2735">−90.0000</text></g>
-          <g id="ra-tw-f3"><text class="ra-uis" x="540" y="2772">ALTITUDE</text><rect x="540" y="2780" width="200" height="30" rx="5" fill="#0b1122" stroke="#2b3b61" stroke-width="2"/><text class="ra-ui" x="552" y="2801">200 m</text></g>
-          <rect x="540" y="2836" width="200" height="36" rx="6" fill="#16213f" stroke="#4a5f92" stroke-width="2"/><rect id="ra-tw-find" x="540" y="2836" width="200" height="36" rx="6" fill="#63e6d2" opacity="0"/>
-          <text class="ra-ui" x="640" y="2860" text-anchor="middle">Find Towers</text>
-          <text class="ra-uis" x="540" y="2902">example values</text>
-          <text class="ra-uis" x="790" y="2640">TOWERS FOUND</text>
-          <g id="ra-tw-r1"><rect x="790" y="2650" width="276" height="56" rx="6" fill="#16213f"/><text class="ra-ui" x="804" y="2673">Channel 10 · VHF</text><text class="ra-uis" x="804" y="2694">−48 dBm received</text></g>
-          <g id="ra-tw-r2"><rect x="790" y="2714" width="276" height="56" rx="6" fill="#16213f"/><text class="ra-ui" x="804" y="2737">Channel 27 · UHF</text><text class="ra-uis" x="804" y="2758">−55 dBm received</text></g>
-          <g id="ra-tw-r3"><rect x="790" y="2778" width="276" height="56" rx="6" fill="#16213f"/><text class="ra-ui" x="804" y="2801" style="fill:#93a4c6">Channel 34 · UHF</text><text class="ra-uis" x="804" y="2822">−71 dBm received</text></g>
-          <rect id="ra-tw-sel" x="790" y="2650" width="276" height="56" rx="6" fill="none" stroke="#63e6d2" stroke-width="2.5" opacity="0"/>
-          <rect x="866" y="2850" width="200" height="36" rx="6" fill="#16213f" stroke="#4a5f92" stroke-width="2"/><rect id="ra-tw-save" x="866" y="2850" width="200" height="36" rx="6" fill="#63e6d2" opacity="0"/>
-          <text class="ra-ui" x="966" y="2874" text-anchor="middle">Save &amp; Continue</text>
+        <!-- wizard page 2: your location -->
+        <g id="ra-sc-loc" opacity="0">
+          <text class="ra-ui" x="540" y="2654" style="font-size:20px">Your location</text>
+          <g id="ra-lc-f1"><text class="ra-uis" x="540" y="2690">LATITUDE</text><rect x="540" y="2698" width="220" height="30" rx="5" fill="#0b1122" stroke="#2b3b61" stroke-width="2"/><text class="ra-ui" x="552" y="2719">40.0000</text></g>
+          <g id="ra-lc-f2"><text class="ra-uis" x="540" y="2752">LONGITUDE</text><rect x="540" y="2760" width="220" height="30" rx="5" fill="#0b1122" stroke="#2b3b61" stroke-width="2"/><text class="ra-ui" x="552" y="2781">−90.0000</text></g>
+          <g id="ra-lc-f3"><text class="ra-uis" x="540" y="2814">ALTITUDE</text><rect x="540" y="2822" width="220" height="30" rx="5" fill="#0b1122" stroke="#2b3b61" stroke-width="2"/><text class="ra-ui" x="552" y="2843">200 m</text></g>
+          <text class="ra-uis" x="540" y="2888">example values</text>
+          <rect x="800" y="2680" width="266" height="172" rx="6" fill="#1b2e4e"/>
+          <g fill="none" stroke="#41598f" stroke-width="1.4"><path d="M800,2730 L1066,2712"/><path d="M880,2680 L900,2852"/><path d="M800,2800 L940,2806 L1066,2780"/><path d="M1010,2680 L1022,2852"/></g>
+          <g id="ra-lc-pin"><circle cx="940" cy="2766" r="15" fill="#63e6d2" opacity=".22"/><circle cx="940" cy="2766" r="7" fill="#63e6d2"/></g>
         </g>
 
-        <!-- gain calibration -->
-        <g id="ra-sc-gain" opacity="0">
-          <rect x="540" y="2630" width="220" height="38" rx="6" fill="#16213f" stroke="#4a5f92" stroke-width="2"/><rect id="ra-gn-btn" x="540" y="2630" width="220" height="38" rx="6" fill="#63e6d2" opacity="0"/>
-          <text class="ra-ui" x="650" y="2655" text-anchor="middle">Auto-Calibrate</text>
-          <text class="ra-ui ra-amber" x="540" y="2743" style="font-size:18px">Reference</text>
-          <rect x="700" y="2724" width="340" height="26" rx="4" fill="#16213f"/><rect id="ra-gn-m1" x="700" y="2724" width="0" height="26" rx="4" fill="#ffb84d"/>
-          <text class="ra-ui ra-echo" x="540" y="2823" style="font-size:18px">Surveillance</text>
-          <rect x="700" y="2804" width="340" height="26" rx="4" fill="#16213f"/><rect id="ra-gn-m2" x="700" y="2804" width="0" height="26" rx="4" fill="#63e6d2"/>
-          <line x1="983.3" y1="2708" x2="983.3" y2="2846" stroke="#e9eef8" stroke-width="2" stroke-dasharray="4 4"/>
-          <text class="ra-ui" x="983" y="2698" text-anchor="middle" style="font-size:15px">−10 dBFS</text>
-          <text class="ra-uis" x="700" y="2866">−60</text><text class="ra-uis" x="1040" y="2866" text-anchor="end">0</text><text class="ra-uis" x="870" y="2866" text-anchor="middle">dBFS</text>
-          <text id="ra-gn-done" class="ra-ui ra-echo" x="540" y="2900" style="font-size:15px" opacity="0">both channels on target</text>
+        <!-- wizard page 3: tower and gain, chosen automatically -->
+        <g id="ra-sc-auto" opacity="0">
+          <text class="ra-ui" x="540" y="2654" style="font-size:20px">Automatic setup</text>
+          <text class="ra-uis" x="540" y="2686">TOWER</text>
+          <g id="ra-au-r1"><rect x="540" y="2696" width="250" height="44" rx="6" fill="#16213f"/><text class="ra-ui" x="552" y="2723" style="font-size:15px">Channel 10 · VHF</text><text class="ra-uis" x="780" y="2723" text-anchor="end">−48 dBm</text></g>
+          <g id="ra-au-r2"><rect x="540" y="2746" width="250" height="44" rx="6" fill="#16213f"/><text class="ra-ui" x="552" y="2773" style="font-size:15px">Channel 27 · UHF</text><text class="ra-uis" x="780" y="2773" text-anchor="end">−55 dBm</text></g>
+          <g id="ra-au-r3"><rect x="540" y="2796" width="250" height="44" rx="6" fill="#16213f"/><text class="ra-ui" x="552" y="2823" style="font-size:15px;fill:#93a4c6">Channel 34 · UHF</text><text class="ra-uis" x="780" y="2823" text-anchor="end">−71 dBm</text></g>
+          <rect id="ra-au-scan" x="540" y="2696" width="250" height="44" rx="6" fill="none" stroke="#93a4c6" stroke-width="2.5" opacity="0"/>
+          <text id="ra-au-tdone" class="ra-uis ra-echo" x="540" y="2864" opacity="0">tower chosen</text>
+          <text class="ra-uis" x="826" y="2686">GAIN</text>
+          <text class="ra-uis ra-amber" x="826" y="2712">REFERENCE</text>
+          <rect x="826" y="2720" width="240" height="18" rx="4" fill="#16213f"/><rect id="ra-gn-m1" x="826" y="2720" width="0" height="18" rx="4" fill="#ffb84d"/>
+          <text class="ra-uis ra-echo" x="826" y="2766">SURVEILLANCE</text>
+          <rect x="826" y="2774" width="240" height="18" rx="4" fill="#16213f"/><rect id="ra-gn-m2" x="826" y="2774" width="0" height="18" rx="4" fill="#63e6d2"/>
+          <line x1="1026" y1="2708" x2="1026" y2="2802" stroke="#e9eef8" stroke-width="2" stroke-dasharray="4 4"/>
+          <text class="ra-uis" x="1066" y="2822" text-anchor="end" style="fill:#e9eef8">target −10 dBFS</text>
+          <text id="ra-gn-done" class="ra-uis ra-echo" x="826" y="2864" opacity="0">gain calibrated</text>
+          <text id="ra-au-done" class="ra-ui ra-echo" x="1066" y="2898" text-anchor="end" opacity="0">Setup complete</text>
+        </g>
+
+        <!-- wizard chrome: step dots and the Next button -->
+        <g id="ra-wz" opacity="0">
+          <g stroke="#63e6d2" stroke-width="2"><circle id="ra-wz-d1" cx="1014" cy="2647" r="6"/><circle id="ra-wz-d2" cx="1036" cy="2647" r="6"/><circle id="ra-wz-d3" cx="1058" cy="2647" r="6"/></g>
+          <g id="ra-wz-nextg">
+            <rect x="966" y="2866" width="100" height="34" rx="6" fill="#16213f" stroke="#4a5f92" stroke-width="2"/><rect id="ra-wz-next" x="966" y="2866" width="100" height="34" rx="6" fill="#63e6d2" opacity="0"/>
+            <text class="ra-ui" x="1016" y="2889" text-anchor="middle">Next</text>
+          </g>
         </g>
 
         <!-- confirmation: transponder (ADS-B) markers laid over the radar returns -->
@@ -505,6 +516,53 @@
       <text class="ra-lbl" x="935" y="1786" text-anchor="middle">live map</text>
     </g>
   </g>
+  <!-- ============ scene F: other setups, four panels (y 4000 to 4720) ============ -->
+  <g class="ra-big">
+    <g id="ra-ap1" transform="translate(20,4020)">
+      <rect x="0" y="0" width="570" height="245" rx="10" fill="#0b1122" fill-opacity=".55" stroke="#2b3b61" stroke-width="2"/>
+      <line x1="18" y1="222" x2="552" y2="222" stroke="#2b3b61" stroke-width="2"/>
+      <g class="ra-struct"><line x1="60" y1="222" x2="70" y2="112"/><line x1="80" y1="222" x2="70" y2="112"/><polyline points="60,222 77,190 65,160 73,135"/><line x1="70" y1="112" x2="70" y2="100" stroke-width="3"/></g><circle cx="70" cy="98" r="2.4" fill="#ff6b5e"/><text class="ra-sm" x="88" y="200">TV tower</text><rect x="330" y="148" width="180" height="74" fill="#1b2440"/><polygon points="316,148 420,100 524,148" fill="#131a2e" stroke="#93a4c6" stroke-width="2" stroke-linejoin="round"/><g class="ra-struct"><line x1="330" y1="148" x2="330" y2="222"/><line x1="510" y1="148" x2="510" y2="222"/></g><g class="ra-struct" style="stroke:#ffb84d"><line x1="360" y1="128" x2="360" y2="72" stroke-width="3"/><line x1="336" y1="72" x2="384" y2="72" stroke-width="2.6"/><line x1="338" y1="67" x2="338" y2="77"/><line x1="348" y1="66" x2="348" y2="78"/><line x1="364" y1="64" x2="364" y2="80"/><line x1="378" y1="62" x2="378" y2="82"/></g><g class="ra-struct" style="stroke:#93a4c6"><line x1="480" y1="128" x2="480" y2="72" stroke-width="3"/><line x1="456" y1="72" x2="504" y2="72" stroke-width="2.6"/><line x1="458" y1="67" x2="458" y2="77"/><line x1="468" y1="66" x2="468" y2="78"/><line x1="484" y1="64" x2="484" y2="80"/><line x1="498" y1="62" x2="498" y2="82"/></g><line class="ra-ray" x1="70" y1="100" x2="334" y2="72" stroke="#ffb84d" style="stroke-width:2"/>
+      <path d="M360,128 V197 H392" fill="none" stroke="#8a6a3a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M480,128 V172 H409 V190" fill="none" stroke="#7384ad" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <line class="ra-struct" x1="384" y1="204" x2="474" y2="204"/><line x1="426" y1="197" x2="432" y2="197" stroke="#7384ad" stroke-width="2"/><rect x="392" y="190" width="34" height="14" rx="2" fill="#0b1122" stroke="#93a4c6" stroke-width="1.8"/><rect x="432" y="190" width="34" height="14" rx="4" fill="#0b1122" stroke="#93a4c6" stroke-width="1.8"/><circle cx="439" cy="197" r="1.8" fill="#3fae7a"/><text class="ra-sm ra-amber" x="360" y="56" text-anchor="middle">reference</text><text class="ra-sm ra-echo" x="480" y="56" text-anchor="middle">surveillance</text>
+      <text class="ra-lbl" x="18" y="30"><tspan class="ra-echo">1</tspan><tspan dx=".7em">Outdoor reference antenna</tspan></text>
+    </g>
+    <g id="ra-ap2" transform="translate(610,4020)">
+      <rect x="0" y="0" width="570" height="245" rx="10" fill="#0b1122" fill-opacity=".55" stroke="#2b3b61" stroke-width="2"/>
+      <line x1="18" y1="222" x2="552" y2="222" stroke="#2b3b61" stroke-width="2"/>
+      <rect x="330" y="148" width="180" height="74" fill="#1b2440"/><polygon points="316,148 420,100 524,148" fill="#131a2e" stroke="#93a4c6" stroke-width="2" stroke-linejoin="round"/><g class="ra-struct"><line x1="330" y1="148" x2="330" y2="222"/><line x1="510" y1="148" x2="510" y2="222"/></g><g class="ra-struct" style="stroke:#93a4c6"><line x1="372" y1="124" x2="372" y2="72" stroke-width="3"/><line x1="348" y1="72" x2="396" y2="72" stroke-width="2.6"/><line x1="350" y1="67" x2="350" y2="77"/><line x1="360" y1="66" x2="360" y2="78"/><line x1="376" y1="64" x2="376" y2="80"/><line x1="390" y1="62" x2="390" y2="82"/></g><line x1="280" y1="158" x2="280" y2="132" stroke="#ffb84d" stroke-width="2.4" stroke-linecap="round"/><circle cx="280" cy="130" r="2.4" fill="#ffb84d"/>
+      <path d="M372,124 L322,147 L296,152 V158" fill="none" stroke="#7384ad" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="272" y="158" width="48" height="46" rx="5" fill="#0b1122" stroke="#e9eef8" stroke-width="2.2"/>
+      <rect x="279" y="165" width="34" height="13" rx="2" fill="#0b1122" stroke="#93a4c6" stroke-width="1.6"/><rect x="279" y="184" width="34" height="13" rx="4" fill="#0b1122" stroke="#93a4c6" stroke-width="1.6"/><circle cx="286" cy="190.5" r="1.8" fill="#3fae7a"/>
+      <text class="ra-sm" x="258" y="172" text-anchor="end" style="fill:#e9eef8">SDR + Pi<tspan x="258" dy="1.25em" style="fill:#93a4c6">in an enclosure</tspan></text><path d="M296,204 V213 H246" fill="none" stroke="#7384ad" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="232" y="206" width="14" height="14" rx="2" fill="#0b1122" stroke="#93a4c6" stroke-width="1.8"/>
+      <text class="ra-sm" x="224" y="218" text-anchor="end" style="fill:#e9eef8">power</text>
+      <g fill="none" stroke="#e9eef8" stroke-width="2" stroke-linecap="round"><path d="M341,174 A10,10 0 0 1 341,188"/><path d="M347,168 A18,18 0 0 1 347,194"/><path d="M448,186 A9,9 0 0 1 462,186"/><path d="M444,181 A15,15 0 0 1 466,181"/></g>
+      <line class="ra-struct" x1="436" y1="204" x2="474" y2="204"/><rect x="440" y="195" width="30" height="9" rx="2" fill="#0b1122" stroke="#93a4c6" stroke-width="1.8"/>
+      <text class="ra-sm" x="430" y="204" text-anchor="end" style="fill:#e9eef8">Wi-Fi</text>
+      <text class="ra-lbl" x="18" y="30"><tspan class="ra-echo">2</tspan><tspan dx=".7em">Outdoors, external power and Wi-Fi</tspan></text>
+    </g>
+    <g id="ra-ap3" transform="translate(20,4285)">
+      <rect x="0" y="0" width="570" height="245" rx="10" fill="#0b1122" fill-opacity=".55" stroke="#2b3b61" stroke-width="2"/>
+      <line x1="18" y1="222" x2="552" y2="222" stroke="#2b3b61" stroke-width="2"/>
+      <rect x="330" y="148" width="180" height="74" fill="#1b2440"/><polygon points="316,148 420,100 524,148" fill="#131a2e" stroke="#93a4c6" stroke-width="2" stroke-linejoin="round"/><g class="ra-struct"><line x1="330" y1="148" x2="330" y2="222"/><line x1="510" y1="148" x2="510" y2="222"/></g><g class="ra-struct" style="stroke:#93a4c6"><line x1="372" y1="124" x2="372" y2="72" stroke-width="3"/><line x1="348" y1="72" x2="396" y2="72" stroke-width="2.6"/><line x1="350" y1="67" x2="350" y2="77"/><line x1="360" y1="66" x2="360" y2="78"/><line x1="376" y1="64" x2="376" y2="80"/><line x1="390" y1="62" x2="390" y2="82"/></g><line x1="280" y1="158" x2="280" y2="132" stroke="#ffb84d" stroke-width="2.4" stroke-linecap="round"/><circle cx="280" cy="130" r="2.4" fill="#ffb84d"/>
+      <path d="M372,124 L322,147 L296,152 V158" fill="none" stroke="#7384ad" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="272" y="158" width="48" height="46" rx="5" fill="#0b1122" stroke="#e9eef8" stroke-width="2.2"/>
+      <rect x="279" y="165" width="34" height="13" rx="2" fill="#0b1122" stroke="#93a4c6" stroke-width="1.6"/><rect x="279" y="184" width="34" height="13" rx="4" fill="#0b1122" stroke="#93a4c6" stroke-width="1.6"/><circle cx="286" cy="190.5" r="1.8" fill="#3fae7a"/>
+      <text class="ra-sm" x="258" y="172" text-anchor="end" style="fill:#e9eef8">SDR + Pi<tspan x="258" dy="1.25em" style="fill:#93a4c6">in an enclosure</tspan></text><path d="M320,190 H432" fill="none" stroke="#e9eef8" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="432" y="179" width="56" height="22" rx="4" fill="#0b1122" stroke="#93a4c6" stroke-width="1.8"/>
+      <text class="ra-uis" x="460" y="195" text-anchor="middle" style="fill:#e9eef8">PoE</text>
+      <text class="ra-sm" x="340" y="181" style="fill:#e9eef8">Ethernet</text>
+      <text class="ra-lbl" x="18" y="30"><tspan class="ra-echo">3</tspan><tspan dx=".7em">Outdoors, power over Ethernet</tspan></text>
+    </g>
+    <g id="ra-ap4" transform="translate(610,4285)">
+      <rect x="0" y="0" width="570" height="245" rx="10" fill="#0b1122" fill-opacity=".55" stroke="#2b3b61" stroke-width="2"/>
+      <line x1="18" y1="222" x2="552" y2="222" stroke="#2b3b61" stroke-width="2"/>
+      <g class="ra-struct" style="stroke:#93a4c6"><line x1="60" y1="160" x2="60" y2="72" stroke-width="3"/><line x1="36" y1="72" x2="84" y2="72" stroke-width="2.6"/><line x1="38" y1="67" x2="38" y2="77"/><line x1="48" y1="66" x2="48" y2="78"/><line x1="64" y1="64" x2="64" y2="80"/><line x1="78" y1="62" x2="78" y2="82"/></g><g class="ra-struct" style="stroke:#ffb84d"><line x1="140" y1="140" x2="140" y2="72" stroke-width="3"/><line x1="116" y1="72" x2="164" y2="72" stroke-width="2.6"/><line x1="122" y1="62" x2="122" y2="82"/><line x1="136" y1="64" x2="136" y2="80"/><line x1="152" y1="66" x2="152" y2="78"/><line x1="162" y1="67" x2="162" y2="77"/></g><path d="M60,160 H200" fill="none" stroke="#7384ad" stroke-width="2.2" stroke-linecap="round"/><path d="M140,140 H200" fill="none" stroke="#8a6a3a" stroke-width="2.2" stroke-linecap="round"/><path d="M290,140 C335,140 335,81 380,81" fill="none" stroke="#8a6a3a" stroke-width="2"/><path d="M290,160 C335,160 335,87 380,87" fill="none" stroke="#63e6d2" stroke-width="2" opacity=".75"/><path d="M290,140 C335,140 335,139 380,139" fill="none" stroke="#8a6a3a" stroke-width="2"/><path d="M290,160 C335,160 335,145 380,145" fill="none" stroke="#63e6d2" stroke-width="2" opacity=".75"/><path d="M290,140 C335,140 335,197 380,197" fill="none" stroke="#8a6a3a" stroke-width="2"/><path d="M290,160 C335,160 335,203 380,203" fill="none" stroke="#63e6d2" stroke-width="2" opacity=".75"/><rect x="200" y="122" width="90" height="56" rx="6" fill="#0b1122" stroke="#e9eef8" stroke-width="2.2"/>
+      <text class="ra-sm" x="245" y="155" text-anchor="middle" style="fill:#e9eef8">splitter</text><line x1="414" y1="84" x2="420" y2="84" stroke="#7384ad" stroke-width="2"/><rect x="380" y="77" width="34" height="14" rx="2" fill="#0b1122" stroke="#93a4c6" stroke-width="1.8"/><rect x="420" y="77" width="34" height="14" rx="4" fill="#0b1122" stroke="#93a4c6" stroke-width="1.8"/><circle cx="427" cy="84" r="1.8" fill="#3fae7a"/><text class="ra-sm" x="466" y="89" style="fill:#e9eef8">tower A</text><line x1="414" y1="142" x2="420" y2="142" stroke="#7384ad" stroke-width="2"/><rect x="380" y="135" width="34" height="14" rx="2" fill="#0b1122" stroke="#93a4c6" stroke-width="1.8"/><rect x="420" y="135" width="34" height="14" rx="4" fill="#0b1122" stroke="#93a4c6" stroke-width="1.8"/><circle cx="427" cy="142" r="1.8" fill="#3fae7a"/><text class="ra-sm" x="466" y="147" style="fill:#e9eef8">tower B</text><line x1="414" y1="200" x2="420" y2="200" stroke="#7384ad" stroke-width="2"/><rect x="380" y="193" width="34" height="14" rx="2" fill="#0b1122" stroke="#93a4c6" stroke-width="1.8"/><rect x="420" y="193" width="34" height="14" rx="4" fill="#0b1122" stroke="#93a4c6" stroke-width="1.8"/><circle cx="427" cy="200" r="1.8" fill="#3fae7a"/><text class="ra-sm" x="466" y="205" style="fill:#e9eef8">tower C</text>
+      <text class="ra-lbl" x="18" y="30"><tspan class="ra-echo">4</tspan><tspan dx=".7em">One set of antennas, several nodes</tspan></text>
+    </g>
+  </g>
 </svg>
 <div class="ra-fade" id="ra-fade"></div>
 </div>
@@ -522,12 +580,14 @@
       <li><button type="button" aria-label="Scene 5: the TV antenna and splitter"><span><i></i></span></button></li>
       <li><button type="button" aria-label="Scene 6: the indoor antenna"><span><i></i></span></button></li>
       <li><button type="button" aria-label="Scene 7: the SDR's antenna ports"><span><i></i></span></button></li>
-      <li><button type="button" aria-label="Scene 8: joining Wi-Fi"><span><i></i></span></button></li>
-      <li><button type="button" aria-label="Scene 9: owl.local, terms and updates"><span><i></i></span></button></li>
-      <li><button type="button" aria-label="Scene 10: choosing a tower"><span><i></i></span></button></li>
-      <li><button type="button" aria-label="Scene 11: gain calibration"><span><i></i></span></button></li>
+      <li><button type="button" aria-label="Scene 8: connecting by Ethernet or Wi-Fi"><span><i></i></span></button></li>
+      <li><button type="button" aria-label="Scene 9: the setup wizard, terms and updates"><span><i></i></span></button></li>
+      <li><button type="button" aria-label="Scene 10: entering your location"><span><i></i></span></button></li>
+      <li><button type="button" aria-label="Scene 11: automatic tower choice and gain calibration"><span><i></i></span></button></li>
       <li><button type="button" aria-label="Scene 12: confirming against plane transponders"><span><i></i></span></button></li>
       <li><button type="button" aria-label="Scene 13: uploading to the network"><span><i></i></span></button></li>
+      <li><button type="button" aria-label="Scene 14: other setups, outdoor reference antenna and outdoor enclosure"><span><i></i></span></button></li>
+      <li><button type="button" aria-label="Scene 15: other setups, power over Ethernet and a splitter for several nodes"><span><i></i></span></button></li>
     </ol>
   </div>
   <ol class="ra-sr" id="ra-sr"></ol>
@@ -553,19 +613,22 @@
     { at: 0,    pos: 'tl', text: 'The kit: a Raspberry Pi 5, an SDR, and the parts to connect and power them.' },
     { at: 4.5,  pos: 'tr', text: 'The microSD card arrives with OWL OS installed. You can also flash your own.' },
     { at: 9,    pos: 'bl', text: 'A USB cable links the Pi to the SDR. Together they are the node.' },
-    { at: 13,   pos: 'bl', text: 'The node sits indoors, near power and Wi-Fi.' },
+    { at: 13,   pos: 'bl', text: 'The node sits indoors, with power and internet (Wi-Fi or Ethernet).' },
     { at: 17.5, pos: 'bl', text: 'Your existing outdoor TV antenna picks up the echoes. A splitter on its coax feeds the node.' },
-    { at: 23,   pos: 'bl', text: 'A small indoor antenna picks up the tower directly. A second outdoor antenna also works.' },
+    { at: 23,   pos: 'bl', text: 'A small indoor antenna picks up the tower directly. This is the reference.' },
     { at: 28.5, pos: 'br', text: 'On the SDR, the indoor antenna goes to port 1 and the TV antenna to port 2.' },
-    { at: 33.5, pos: 'br', text: 'Power on. From a phone, join the node-setup Wi-Fi and put the node on your home network.' },
-    { at: 38.5, pos: 'bl', text: 'Open owl.local in a browser, accept the terms, and let the node update.' },
-    { at: 43,   pos: 'bl', text: 'Enter your location and pick a TV tower from the list.' },
-    { at: 47.5, pos: 'bl', text: 'Auto-Calibrate sets the gain so both channels sit near −10 dBFS.' },
-    { at: 52,   pos: 'bl', text: 'Confirm on the radar output: plane transponders should agree with the radar returns.' },
-    { at: 57.5, pos: 'bl', text: 'From then on, the node uploads its detections continually to the RETINA network.' }
+    { at: 33.5, pos: 'br', text: 'Power on. Connect by Ethernet, or join the node-setup Wi-Fi to put the node on your Wi-Fi.' },
+    { at: 38.5, pos: 'bl', text: 'Open owl.local in a browser. A setup wizard starts with the terms and an update.' },
+    { at: 43,   pos: 'bl', text: 'Next, the wizard asks for your location.' },
+    { at: 47,   pos: 'bl', text: 'From there it is automatic: the node picks a TV tower and calibrates its gain.' },
+    { at: 53,   pos: 'bl', text: 'Confirm on the radar output: plane transponders should agree with the radar returns.' },
+    { at: 58.5, pos: 'bl', text: 'From then on, the node uploads its detections continually to the RETINA network.' },
+    { at: 64,   pos: 'bl', text: 'Other setups work too: an outdoor reference antenna, or the SDR and Pi outdoors.' },
+    { at: 68.5, pos: 'bl', text: 'Outdoor nodes can use power over Ethernet. A splitter lets several nodes share antennas.' }
   ];
-  var T = 63, FADE = 0.4, CUTS = [13, 28.5, 33.5, 57.5];
+  var T = 73, FADE = 0.4;
   var S = SCENES.map(function (s) { return s.at; });
+  var CUTS = [S[3], S[6], S[7], S[12], S[13]];
   function sceneEnd(i) { return i + 1 < SCENES.length ? SCENES[i + 1].at : T; }
 
   // camera: viewBox keyframes [time, [x, y, w, h]]; two keys at the same time make a cut
@@ -573,12 +636,13 @@
       W = [0, 0, 1200, 720], D = [760, 300, 420, 252], M2 = [430, 25, 770, 462], X = [350, 25, 850, 510],
       P1 = [80, 1640, 1080, 648], P2 = [100, 1650, 1040, 624],
       S1 = [0, 2520, 760, 456], L = [300, 2520, 960, 576],
-      N1 = [40, 3352, 760, 456], N2 = [60, 3180, 1140, 684];
+      N1 = [40, 3352, 760, 456], N2 = [60, 3180, 1140, 684], ALT = [0, 4000, 1200, 720];
   var KEYS = [[0, K1], [4.5, K1b], [5.7, K2], [9, K2], [10.2, K3], [13, K3],
               [13, W], [13.6, W], [15, D], [17.5, D], [18.8, W], [20.2, W], [21.5, M2], [23, M2], [24.3, W], [25.4, W], [26.7, X], [28.5, X],
               [28.5, P1], [33.5, P2],
-              [33.5, S1], [38.5, S1], [39.7, L], [57.5, L],
-              [57.5, N1], [59.7, N1], [61, N2], [T, N2]];
+              [S[7], S1], [S[8], S1], [S[8] + 1.2, L], [S[12], L],
+              [S[12], N1], [S[12] + 2.2, N1], [S[12] + 3.5, N2], [S[13], N2],
+              [S[13], ALT], [T, ALT]];
   function camera(t) {
     var i = 0;
     for (var k = 0; k < KEYS.length; k++) if (KEYS[k][0] <= t) i = k;
@@ -609,18 +673,19 @@
     direct: $('ra-direct'), rayD: $('ra-ray-d'), pulses: $('ra-pulses'),
     pMain: $('ra-p-main'), pNode: $('ra-p-node'), pTv: $('ra-p-tv'), pRef: $('ra-p-ref'), pUsb: $('ra-p-usb'),
     lRoof: $('ra-l-roof'), lSplit: $('ra-l-split'), lIndoor: $('ra-l-indoor'), ears: $('ra-ears'), node: $('ra-node'),
-    home: $('ra-home'), wifi: $('ra-wifi').children, alt: $('ra-alt'),
+    home: $('ra-home'), wifi: $('ra-wifi').children,
     kit: [$('ra-k-pi'), $('ra-k-sdr'), $('ra-k-sd'), $('ra-k-usb'), $('ra-k-psu')],
     sdCard: $('ra-k-sdcard'), sdTag: $('ra-k-sdtag'), sdLbl: $('ra-k-sdlbl'),
     link: $('ra-k-link'), linkPath: $('ra-k-linkpath'), linkPulse: $('ra-k-linkpulse'),
     c1: $('ra-c1'), c2: $('ra-c2'), c1p: $('ra-c1p'), c2p: $('ra-c2p'), c3p: $('ra-c3p'),
     con1: $('ra-con1'), con2: $('ra-con2'), pt1: $('ra-pt1'), pt2: $('ra-pt2'), pn1: $('ra-pn1'), pn2: $('ra-pn2'),
     phA: $('ra-ph-a'), phAhl: $('ra-ph-a-hl'), phAok: $('ra-ph-a-ok'), phB: $('ra-ph-b'), phBhl: $('ra-ph-b-hl'), phBok: $('ra-ph-b-ok'), phBdone: $('ra-ph-b-done'),
-    sNode: $('ra-s-node'), sArcs: $('ra-s-arcs').children, sLed: $('ra-s-led'), laptop: $('ra-s-laptop'),
+    sNode: $('ra-s-node'), sEth: $('ra-s-eth'), sEthC: $('ra-s-ethc'), sWlbl: $('ra-s-wlbl'), sArcs: $('ra-s-arcs').children, sLed: $('ra-s-led'), laptop: $('ra-s-laptop'),
     scSetup: $('ra-sc-setup'), suTick: $('ra-su-tick'), suB1: $('ra-su-b1'), suB2: $('ra-su-b2'),
-    scTower: $('ra-sc-tower'), twF: [$('ra-tw-f1'), $('ra-tw-f2'), $('ra-tw-f3')], twFind: $('ra-tw-find'),
-    twR: [$('ra-tw-r1'), $('ra-tw-r2'), $('ra-tw-r3')], twSel: $('ra-tw-sel'), twSave: $('ra-tw-save'),
-    scGain: $('ra-sc-gain'), gnBtn: $('ra-gn-btn'), gnM1: $('ra-gn-m1'), gnM2: $('ra-gn-m2'), gnDone: $('ra-gn-done'),
+    scLoc: $('ra-sc-loc'), lcF: [$('ra-lc-f1'), $('ra-lc-f2'), $('ra-lc-f3')], lcPin: $('ra-lc-pin'),
+    scAuto: $('ra-sc-auto'), auR: [$('ra-au-r1'), $('ra-au-r2'), $('ra-au-r3')], auScan: $('ra-au-scan'), auTdone: $('ra-au-tdone'),
+    gnM1: $('ra-gn-m1'), gnM2: $('ra-gn-m2'), gnDone: $('ra-gn-done'), auDone: $('ra-au-done'),
+    wz: $('ra-wz'), wzDot: [$('ra-wz-d1'), $('ra-wz-d2'), $('ra-wz-d3')], wzNextG: $('ra-wz-nextg'), wzNext: $('ra-wz-next'),
     scVerify: $('ra-sc-verify'), vfAdsb: $('ra-vf-adsb'), vfKey: $('ra-vf-key'), vfNote: $('ra-vf-note'),
     vfRt: [$('ra-vf-rt0'), $('ra-vf-rt1')], vfRb: [$('ra-vf-rb0'), $('ra-vf-rb1')], vfRh: [$('ra-vf-rh0'), $('ra-vf-rh1')],
     vfAt: [$('ra-vf-at0'), $('ra-vf-at1')], vfAr: [$('ra-vf-ar0'), $('ra-vf-ar1')],
@@ -636,6 +701,7 @@
   set(el.linkPath, { 'stroke-dasharray': LEN.link.toFixed(1) });
   set(el.c1, { 'stroke-dasharray': LEN.c1.toFixed(1) });
   set(el.c2, { 'stroke-dasharray': LEN.c2.toFixed(1) });
+  set(el.sEthC, { 'stroke-dasharray': '108' });
   // the two tracks on the network scene's map: start, end
   var TRACKS = [[{ x: 880, y: 1864 }, { x: 975, y: 1922 }], [{ x: 1018, y: 1926 }, { x: 1018, y: 1862 }]];
 
@@ -708,7 +774,6 @@
     o(el.lIndoor, dim(S[5] + 0.6));
     o(el.ears, dim(S[5] + 0.6));
     set(el.pRef, { 'stroke-dashoffset': (-t * 26).toFixed(1), opacity: vis(S[5] + 1).toFixed(3) });
-    o(el.alt, vis(S[5] + 3.7));
 
     // ---- the SDR's ports ----
     var d1 = vis(S[6] + 0.5, 1.1), d2 = vis(S[6] + 1.5, 1.1);
@@ -722,39 +787,51 @@
     set(el.c2p, { 'stroke-dashoffset': (-t * 50).toFixed(1), opacity: vis(S[6] + 2.7).toFixed(3) });
     set(el.c3p, { 'stroke-dashoffset': (-t * 30).toFixed(1), opacity: vis(S[6] + 3.1).toFixed(3) });
 
-    // ---- phone: join node-setup, then hand the node the home network ----
-    var j = S[7], joined = t > j + 3.9;
-    o(el.phA, 1 - vis(j + 2.5, 0.5)); o(el.phB, vis(j + 2.6, 0.5));
-    o(el.phAhl, vis(j + 1.4, 0.3)); o(el.phAok, vis(j + 1.9, 0.3));
-    o(el.phBhl, vis(j + 3.3, 0.3)); o(el.phBok, vis(j + 3.7, 0.3)); o(el.phBdone, vis(j + 3.9, 0.4));
-    el.sLed.setAttribute('fill', t < j + 0.6 ? '#4a5f92' : joined ? '#3fae7a' : '#ffb84d');
+    // ---- getting online: an Ethernet cable, or the node-setup Wi-Fi from a phone ----
+    var j = S[7], joined = t > j + 4.2;
+    o(el.sEth, vis(j + 0.7, 0.4) * (1 - vis(S[8] - 0.3, 0.3)));
+    el.sEthC.setAttribute('stroke-dashoffset', (108 * (1 - vis(j + 0.9, 0.7))).toFixed(1));
+    o(el.sWlbl, vis(j + 2.0, 0.4) * (1 - vis(S[8] - 0.3, 0.3)));
+    o(el.phA, 1 - vis(j + 3.1, 0.5)); o(el.phB, vis(j + 3.2, 0.5));
+    o(el.phAhl, vis(j + 2.3, 0.3)); o(el.phAok, vis(j + 2.7, 0.3));
+    o(el.phBhl, vis(j + 3.7, 0.3)); o(el.phBok, vis(j + 4.0, 0.3)); o(el.phBdone, vis(j + 4.2, 0.3));
+    el.sLed.setAttribute('fill', t < j + 0.5 ? '#4a5f92' : joined ? '#3fae7a' : '#ffb84d');
     for (i = 0; i < el.sArcs.length; i++) {
-      o(el.sArcs[i], t > j + 0.8 && !joined ? 0.2 + 0.8 * Math.max(0, Math.sin(t * 5 - i * 0.9)) : 0);
+      o(el.sArcs[i], t > j + 2.0 && !joined ? 0.2 + 0.8 * Math.max(0, Math.sin(t * 5 - i * 0.9)) : 0);
     }
     o(el.laptop, 0.3 + 0.7 * vis(S[8] - 0.2, 0.8));
 
-    // ---- laptop: one screen per scene ----
-    var q = S[8];
+    // ---- laptop: the setup wizard, one page per scene ----
+    function press(at) { return 0.55 * vis(at, 0.2) * (1 - vis(at + 0.3, 0.4)); }
+    var q = S[8], page = t < S[9] ? 0 : t < S[10] ? 1 : 2;
+    o(el.wz, vis(S[8] - 0.2, 0.6) * (1 - vis(S[11] - 0.25, 0.25)));
+    for (i = 0; i < 3; i++) set(el.wzDot[i], { fill: i <= page ? '#63e6d2' : 'none', opacity: i === page ? 1 : 0.5 });
+    o(el.wzNextG, 1 - vis(S[10] - 0.25, 0.25));
+    o(el.wzNext, press(S[8] + 3.7) + press(S[9] + 3.1));
+
     o(el.scSetup, vis(S[8] - 0.2, 0.6) * (1 - vis(S[9] - 0.25, 0.25)));
-    o(el.suTick, vis(q + 1.5, 0.25));
-    el.suB1.setAttribute('width', (300 * vis(q + 1.9, 1.3)).toFixed(1));
-    el.suB2.setAttribute('width', (300 * vis(q + 2.8, 1.3)).toFixed(1));
+    o(el.suTick, vis(q + 1.3, 0.25));
+    el.suB1.setAttribute('width', (300 * vis(q + 1.5, 1.1)).toFixed(1));
+    el.suB2.setAttribute('width', (300 * vis(q + 2.3, 1.1)).toFixed(1));
 
     q = S[9];
-    o(el.scTower, vis(q, 0.3) * (1 - vis(S[10] - 0.25, 0.25)));
-    for (i = 0; i < 3; i++) { o(el.twF[i], 0.35 + 0.65 * vis(q + 0.4 + i * 0.4, 0.3)); o(el.twR[i], vis(q + 2.1 + i * 0.3, 0.3)); }
-    o(el.twFind, 0.55 * vis(q + 1.6, 0.2) * (1 - vis(q + 1.9, 0.4)));
-    o(el.twSel, vis(q + 3.2, 0.3));
-    o(el.twSave, 0.55 * vis(q + 3.8, 0.2) * (1 - vis(q + 4.1, 0.4)));
+    o(el.scLoc, vis(q, 0.3) * (1 - vis(S[10] - 0.25, 0.25)));
+    for (i = 0; i < 3; i++) o(el.lcF[i], 0.35 + 0.65 * vis(q + 0.4 + i * 0.4, 0.3));
+    set(el.lcPin, { opacity: vis(q + 1.8, 0.3).toFixed(3), transform: 'translate(0,' + (-26 * (1 - vis(q + 1.8, 0.45))).toFixed(1) + ')' });
 
+    // page 3 runs by itself: the tower list is scanned and one is chosen, then the gain settles
     q = S[10];
-    o(el.scGain, vis(q, 0.3) * (1 - vis(S[11] - 0.25, 0.25)));
-    o(el.gnBtn, 0.55 * vis(q + 1.0, 0.2) * (1 - vis(q + 1.3, 0.4)));
-    var g = vis(q + 1.2, 1.6), jit = 1 - 0.75 * g;
+    o(el.scAuto, vis(q, 0.3) * (1 - vis(S[11] - 0.25, 0.25)));
+    for (i = 0; i < 3; i++) o(el.auR[i], vis(q + 0.3 + i * 0.2, 0.3));
+    var ts = t - q, row = ts < 0.9 ? -1 : ts < 1.3 ? 0 : ts < 1.7 ? 1 : ts < 2.1 ? 2 : 0, chosen = ts >= 2.1;
+    set(el.auScan, { y: 2696 + 50 * Math.max(row, 0), opacity: row < 0 ? 0 : 1, stroke: chosen ? '#63e6d2' : '#93a4c6' });
+    o(el.auTdone, vis(q + 2.3, 0.4));
+    var g = vis(q + 2.8, 1.6), jit = 1 - 0.75 * g;
     var m1 = -3 + (-10 + 3) * g + 0.8 * jit * Math.sin(t * 7), m2 = -38 + (-10 + 38) * g + 1.5 * jit * Math.sin(t * 5 + 1);
-    el.gnM1.setAttribute('width', ((m1 + 60) / 60 * 340).toFixed(1));
-    el.gnM2.setAttribute('width', ((m2 + 60) / 60 * 340).toFixed(1));
-    o(el.gnDone, vis(q + 3.0, 0.4));
+    el.gnM1.setAttribute('width', ((m1 + 60) / 60 * 240).toFixed(1));
+    el.gnM2.setAttribute('width', ((m2 + 60) / 60 * 240).toFixed(1));
+    o(el.gnDone, vis(q + 4.5, 0.4));
+    o(el.auDone, vis(q + 4.9, 0.4));
 
     q = S[11];
     o(el.scVerify, vis(q, 0.3));
@@ -781,7 +858,7 @@
     o(el.links, vis(dn0 + 0.3));
     for (i = 0; i < el.dns.length; i++) el.dns[i].setAttribute('stroke-dashoffset', doff);
     o(el.map, vis(dn0 + 0.6));
-    var qm = cl((t - n0) / (T - n0));
+    var qm = cl((t - n0) / (S[13] - n0));
     function ph(pt) { return (1110 + (pt.x - 870) / 160 * 42).toFixed(1) + ',' + (1875 + (pt.y - 1850) / 80 * 60).toFixed(1); }
     for (i = 0; i < TRACKS.length; i++) {
       var a0 = TRACKS[i][0], a1 = TRACKS[i][1], mp = { x: a0.x + (a1.x - a0.x) * qm, y: a0.y + (a1.y - a0.y) * qm };
