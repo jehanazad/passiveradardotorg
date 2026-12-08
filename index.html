@@ -290,7 +290,8 @@
           <g class="ra-maptxt">
             <text id="ra-map-n1" class="ra-sm" x="936" y="1889">1</text>
             <text id="ra-map-n2" class="ra-sm" x="1004" y="1885" text-anchor="end">2</text>
-            <text class="ra-sm" x="833" y="1813" dominant-baseline="hanging">track 1 · 200 m/s SE<tspan x="833" dy="1.3em">track 2 · 140 m/s N</tspan></text>
+            <text class="ra-sm" x="833" y="1813" dominant-baseline="hanging">track 1 · 200 m/s SE</text>
+            <text id="ra-map-t2" class="ra-sm" x="833" y="1825" dominant-baseline="hanging">track 2 · 140 m/s N</text>
           </g>
         </g>
         <!-- phone: the same two tracks -->
@@ -425,7 +426,7 @@
     plot: $('ra-plot'), trail: $('ra-trail'), blip: $('ra-blip'), halo: $('ra-blip-halo'), lBlip: $('ra-l-blip'),
     up: $('ra-nw-up'), ups: $('ra-nw-up').children, dev: $('ra-nw-dev'), links: $('ra-nw-links'), dns: $('ra-nw-links').children,
     map: $('ra-nw-map'), mapTrail: [$('ra-map-trail'), $('ra-map-trail2')], mapDot: [$('ra-map-dot'), $('ra-map-dot2')],
-    mapNum: [$('ra-map-n1'), $('ra-map-n2')], phTrail: [$('ra-ph-trail'), $('ra-ph-trail2')], phDot: [$('ra-ph-dot'), $('ra-ph-dot2')],
+    mapNum: [$('ra-map-n1'), $('ra-map-n2')], mapT2: $('ra-map-t2'), phTrail: [$('ra-ph-trail'), $('ra-ph-trail2')], phDot: [$('ra-ph-dot'), $('ra-ph-dot2')],
     toggle: $('ra-toggle'), segs: $('ra-segs').querySelectorAll('button')
   };
   // the two tracks on the laptop map: start, end; the phone shows the same tracks squeezed to its screen
@@ -451,6 +452,9 @@
     el.svg.setAttribute('viewBox', vb[0].toFixed(1) + ' ' + vb[1].toFixed(1) + ' ' + vb[2].toFixed(1) + ' ' + vb[3].toFixed(1));
     var fs = Math.min(Math.max(11, stageW * 0.0145) * Math.pow(1200 / vb[2], 0.2) * vb[2] / stageW, 14);
     el.svg.style.setProperty('--ra-fs', fs.toFixed(2) + 'px');
+    // second line of the track list: placed in viewBox units from the label size. An em offset is avoided
+    // because some browsers resolve it without the camera's zoom, which made the two lines overlap.
+    el.mapT2.setAttribute('y', (1813 + 1.3 * 0.86 * fs).toFixed(2));
 
     // fade through the two cuts (into the node scene, then the network scene) and through the loop restart
     var f = Math.max(1 - cl(Math.abs(t - CUT) / FADE), 1 - cl(Math.abs(t - CUT2) / FADE), 1 - cl(t / FADE), 1 - cl((T - t) / FADE));
